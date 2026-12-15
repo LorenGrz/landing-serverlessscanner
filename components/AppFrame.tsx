@@ -33,7 +33,7 @@ export default function AppFrame() {
       <div className="wrap">
         <div className="grid grid--top">
           <h2 className="span-5" id="analisis-h">
-            Cada oportunidad trae su template SAM
+            Cada oportunidad de migración trae su template SAM
           </h2>
           <p className="span-6 start-7 muted app-intro">
             El scanner revisa tu stack servicio por servicio: estima el ahorro anual de migrar cada uno,
@@ -121,127 +121,123 @@ export default function AppFrame() {
               <pre className="ui-code__pre">
                 <code>
                   <span className="ui-code__ln" data-n="1">
-                    <span className="k">AWSTemplateFormatVersion</span>: <span className="n">&apos;2010-09-09&apos;</span>
-                  </span>
-                  {'\n'}
-                  <span className="ui-code__ln" data-n="2">
                     <span className="k">Transform</span>: AWS::Serverless-2016-10-31
                   </span>
                   {'\n'}
-                  <span className="ui-code__ln" data-n="3">
-                    <span className="k">Description</span>: Stripe webhooks, moved off EC2
+                  <span className="ui-code__ln" data-n="2">
+                    <span className="k">Description</span>: Stripe webhooks
                   </span>
                   {'\n'}
-                  <span className="ui-code__ln" data-n="4"> </span>
+                  <span className="ui-code__ln" data-n="3"> </span>
                   {'\n'}
-                  <span className="ui-code__ln" data-n="5">
+                  <span className="ui-code__ln" data-n="4">
                     <span className="k">Globals</span>:
                   </span>
                   {'\n'}
-                  <span className="ui-code__ln" data-n="6">
+                  <span className="ui-code__ln" data-n="5">
                     {'  '}
                     <span className="k">Function</span>:
                   </span>
                   {'\n'}
-                  <span className="ui-code__ln is-mark" data-n="7">
+                  <span className="ui-code__ln is-mark" data-n="6">
                     {'    '}
                     <span className="k">Runtime</span>: <span className="f">nodejs22.x</span>
                   </span>
                   {'\n'}
-                  <span className="ui-code__ln" data-n="8">
+                  <span className="ui-code__ln" data-n="7">
                     {'    '}
                     <span className="k">Architectures</span>: [<span className="f">arm64</span>]
                   </span>
                   {'\n'}
-                  <span className="ui-code__ln" data-n="9">
+                  <span className="ui-code__ln" data-n="8">
                     {'    '}
                     <span className="k">Timeout</span>: <span className="n">10</span>
                   </span>
                   {'\n'}
-                  <span className="ui-code__ln" data-n="10"> </span>
+                  <span className="ui-code__ln" data-n="9"> </span>
                   {'\n'}
-                  <span className="ui-code__ln" data-n="11">
+                  <span className="ui-code__ln" data-n="10">
                     <span className="k">Resources</span>:
                   </span>
                   {'\n'}
-                  <span className="ui-code__ln" data-n="12">
+                  <span className="ui-code__ln" data-n="11">
                     {'  '}
                     <span className="f">StripeWebhookFunction</span>:
                   </span>
                   {'\n'}
-                  <span className="ui-code__ln" data-n="13">
+                  <span className="ui-code__ln" data-n="12">
                     {'    '}
                     <span className="k">Type</span>: AWS::Serverless::Function
                   </span>
                   {'\n'}
-                  <span className="ui-code__ln" data-n="14">
+                  <span className="ui-code__ln" data-n="13">
                     {'    '}
                     <span className="k">Properties</span>:
+                  </span>
+                  {'\n'}
+                  <span className="ui-code__ln" data-n="14">
+                    {'      '}
+                    <span className="k">Handler</span>: stripe.handler
                   </span>
                   {'\n'}
                   <span className="ui-code__ln" data-n="15">
                     {'      '}
-                    <span className="k">Handler</span>: src/webhooks/stripe.handler
-                  </span>
-                  {'\n'}
-                  <span className="ui-code__ln" data-n="16">
-                    {'      '}
                     <span className="k">Events</span>:
                   </span>
                   {'\n'}
-                  <span className="ui-code__ln" data-n="17">
+                  <span className="ui-code__ln" data-n="16">
                     {'        '}
                     <span className="f">StripeEvent</span>:
                   </span>
                   {'\n'}
-                  <span className="ui-code__ln" data-n="18">
+                  <span className="ui-code__ln" data-n="17">
                     {'          '}
                     <span className="k">Type</span>: Api
                   </span>
                   {'\n'}
-                  <span className="ui-code__ln" data-n="19">
+                  <span className="ui-code__ln" data-n="18">
                     {'          '}
                     <span className="k">Properties</span>:
                   </span>
                   {'\n'}
-                  <span className="ui-code__ln" data-n="20" data-note="Same path the Express route answered on.">
+                  <span className="ui-code__ln" data-n="19" data-note="Same path the Express route answered on.">
                     {'            '}
                     <span className="k">Path</span>: /webhooks/stripe
                   </span>
                   {'\n'}
-                  <span className="ui-code__ln" data-n="21">
+                  <span className="ui-code__ln" data-n="20">
                     {'            '}
                     <span className="k">Method</span>: post
                   </span>
                   {'\n'}
-                  <span className="ui-code__ln" data-n="22">
+                  <span className="ui-code__ln" data-n="21">
                     {'      '}
                     <span className="k">Environment</span>:
                   </span>
                   {'\n'}
-                  <span className="ui-code__ln" data-n="23">
+                  <span className="ui-code__ln" data-n="22">
                     {'        '}
                     <span className="k">Variables</span>:
                   </span>
                   {'\n'}
-                  <span className="ui-code__ln" data-n="24" data-note="The signing secret stays in Secrets Manager.">
+                  <span className="ui-code__ln" data-n="23" data-note="The signing secret stays in Secrets Manager.">
                     {'          '}
-                    <span className="k">STRIPE_SECRET_ARN</span>: !Ref StripeSecret
+                    <span className="k">SECRET</span>: !Ref StripeSecret
                   </span>
                   {'\n'}
-                  <span className="ui-code__ln" data-n="25"> </span>
+                  <span className="ui-code__ln" data-n="24"> </span>
                   {'\n'}
-                  <span className="ui-code__ln" data-n="26">
+                  <span className="ui-code__ln" data-n="25">
                     {'  '}
                     <span className="f">StripeSecret</span>:
                   </span>
                   {'\n'}
-                  <span className="ui-code__ln" data-n="27">
+                  <span className="ui-code__ln" data-n="26">
                     {'    '}
                     <span className="k">Type</span>: AWS::SecretsManager::Secret
                   </span>
                   {'\n'}
-                  <span className="ui-code__ln" data-n="28">
+                  <span className="ui-code__ln" data-n="27">
                     <span className="c"># generated by Serverless Scanner</span>
                   </span>
                 </code>

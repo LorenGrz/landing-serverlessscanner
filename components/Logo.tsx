@@ -13,9 +13,9 @@ export function LogoMark({ className = 'logo-mark' }: { className?: string }) {
 
 export default function Logo() {
   return (
-    <a className="nav__logo" href="#top">
+    <a className="nav__logo" href="#top" aria-label="Serverless Scanner">
       <LogoMark />
-      Serverless Scanner
+      <span className="logo-name">Serverless Scanner</span>
     </a>
   );
 }

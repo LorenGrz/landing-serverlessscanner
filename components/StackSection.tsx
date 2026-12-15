@@ -26,9 +26,9 @@ export default function StackSection() {
       data-moment-opts='{"from": "base"}'
     >
       <div className="wrap">
-        <div className="grid grid--top">
+        <div className="grid grid--top fill">
           <div className="span-5 stack-text">
-            <h2 id="stack-h">Corre en una sola función Lambda</h2>
+            <h2 id="stack-h">Corre en una sola función de AWS Lambda</h2>
             <p className="t-lead">
               El frontend en React se sirve desde una única función Lambda con response streaming, detrás de API
               Gateway. Infraestructura mínima y costo casi nulo con poco tráfico.
@@ -45,7 +45,7 @@ export default function StackSection() {
               </li>
             </ul>
           </div>
-          <div className="frame frame--split span-6 start-7">
+          <div className="frame frame--fill span-6 start-7">
             <div className="dg" data-diagram={JSON.stringify(HUB)} />
           </div>
         </div>

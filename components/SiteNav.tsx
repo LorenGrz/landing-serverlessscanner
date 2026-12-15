@@ -6,7 +6,6 @@ export const NAV = [
   { href: '#analisis', label: 'Análisis' },
   { href: '#resultados', label: 'Resultados' },
   { href: '#stack', label: 'Stack' },
-  { href: '#preguntas', label: 'Preguntas' },
 ] as const;
 
 export default function SiteNav() {

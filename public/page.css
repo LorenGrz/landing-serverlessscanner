@@ -58,7 +58,7 @@
 
 /* ---- #resultados: one --p-h for the bento's panels */
 #resultados .panel { --p-h: 336px; }
-@media (max-width: 639px) { #resultados .panel { --p-h: 168px; } }
+@media (max-width: 639px) { #resultados .panel { --p-h: 136px; } }
 .card-ico { width: 20px; height: 20px; margin-right: var(--s-2); vertical-align: -3px; fill: currentColor; }
 
 /* the savings-versus-complexity matrix: a small panel of the app's UI, drawn here */
@@ -68,14 +68,20 @@
   linear-gradient(var(--u-line), var(--u-line)) 50% 0 / 1px 100% no-repeat,
   linear-gradient(var(--u-line), var(--u-line)) 0 50% / 100% 1px no-repeat, var(--u-fill-1, rgb(0 0 0 / .03)); }
 .ui-matrix .mx__q { position: absolute; left: 8px; top: 6px; font-size: 12px; color: var(--u-muted); }
-.ui-matrix .mx__dot { position: absolute; left: var(--x); top: var(--y); width: 10px; height: 10px; margin: -5px 0 0 -5px;
-  border-radius: 50%; background: color-mix(in oklab, var(--u-ink) 55%, transparent); }
-.ui-matrix .mx__dot.is-on { background: var(--u-accent); box-shadow: 0 0 0 4px color-mix(in oklab, var(--u-accent) 22%, transparent); }
-.ui-matrix .mx__dot b { position: absolute; left: 14px; top: -4px; font: 500 12px/1.2 var(--font-text); color: var(--u-ink); white-space: nowrap; }
-.ui-matrix .mx__dot:nth-of-type(4) b { left: auto; right: 14px; }
+/* a dot is its label row: the disc drawn before the words, so the words sit inside the dot box */
+.ui-matrix .mx__dot { position: absolute; left: var(--x); top: var(--y); display: flex; align-items: center; gap: 6px;
+  transform: translate(-5px, -50%); font: 500 12px/16px var(--font-text); font-style: normal; color: var(--u-ink); white-space: nowrap; }
+.ui-matrix .mx__dot::before { content: ""; flex: none; width: 10px; height: 10px; border-radius: 50%; background: color-mix(in oklab, var(--u-ink) 55%, transparent); }
+.ui-matrix .mx__dot.is-on::before { background: var(--u-accent); box-shadow: 0 0 0 4px color-mix(in oklab, var(--u-accent) 22%, transparent); }
+.ui-matrix .mx__dot b { font: inherit; }
+.ui-matrix .mx__dot.is-end { flex-direction: row-reverse; transform: translate(calc(5px - 100%), -50%); }
 .ui-matrix .mx__axes { display: flex; justify-content: space-between; margin-top: 8px; font-size: 12px; color: var(--u-muted); }
 
 /* ---- #stack: the split's words, the facts under them */
 .stack-text { display: flex; flex-direction: column; gap: var(--s-5); }
 .stack-text .rows { margin-top: var(--s-3); }
 #stack .frame > .dg { width: 100%; height: 100%; }
+
+/* ---- the nav on a phone: the name is 18 characters, so the bar keeps the mark, the button and the menu
+   (system.css: a name of 17 or more is shortened to its mark) */
+@media (max-width: 639px) { .nav .logo-name { display: none; } }

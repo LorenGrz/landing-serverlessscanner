@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import { asset } from '@/lib/site';
 import MsIcon, { type MsIconName } from './MsIcon';
 
-// bento: the scan large, four results small; the card ground is silk-folds (the hero effect's
+// bento: two results on the page's 6/6 split, three under them; the card ground is silk-folds (the hero effect's
 // family, dealt), one seed per panel, held still. Two screens as two groups (.g2). The fragments are
 // the app's UI, in English like the app.
 
@@ -67,19 +67,19 @@ export default function Results() {
         <div className="group">
           <div className="section-head">
             <h2 id="resultados-h">
-              Lo que devuelve cada análisis. <span className="muted">Del archivo que subís al PDF para quien decide.</span>
+              Lo que devuelve Serverless Scanner. <span className="muted">Del archivo que subís al PDF para quien decide.</span>
             </h2>
           </div>
           <div className="grid">
             <Card
-              span="span-8"
+              span="span-6"
               icon="upload_file"
-              title="Lee diagramas, capturas y README"
+              title="Un score de preparación de 0 a 100"
               seed={11}
               label="Ocho archivos subidos, entre diagramas PNG, capturas JPEG, PDF y README, leídos uno por uno"
               panel={
                 <div className="stage stage--fade-br">
-                  <div className="at-corner wide" style={{ ['--w' as string]: '680px', ['--ax' as string]: '40px', ['--ay' as string]: '48px' }} data-ui-loop>
+                  <div className="at-corner wide" style={{ ['--w' as string]: '680px', ['--ax' as string]: '40px', ['--ay' as string]: '48px', ['--ay-sm' as string]: '24px' }} data-ui-loop>
                     <div className="ui ui-files" data-ui="files" data-reading="Reading {n} of {total}">
                       <div className="ui-files__status">
                         <span className="ui-dot" />
@@ -105,13 +105,12 @@ export default function Results() {
                 </div>
               }
             >
-              Subís los archivos y describís el stack: el scanner calcula un score de preparación serverless de 0 a
-              100.
+              Lee diagramas, capturas y el README.
             </Card>
             <Card
-              span="span-4"
+              span="span-6"
               icon="scatter_plot"
-              title="Ordena qué migrar primero"
+              title="Matriz de migración: qué mover primero"
               seed={12}
               label="Una matriz de ahorro contra complejidad con los webhooks de Stripe en la esquina de mayor ahorro y menor complejidad"
               panel={
@@ -133,7 +132,7 @@ export default function Results() {
                           <i className="mx__dot" style={{ ['--x' as string]: '58%', ['--y' as string]: '30%' }}>
                             <b>Photo uploads</b>
                           </i>
-                          <i className="mx__dot" style={{ ['--x' as string]: '84%', ['--y' as string]: '74%' }}>
+                          <i className="mx__dot is-end" style={{ ['--x' as string]: '84%', ['--y' as string]: '74%' }}>
                             <b>Database</b>
                           </i>
                         </div>
@@ -147,7 +146,7 @@ export default function Results() {
                 </div>
               }
             >
-              Una matriz cruza el ahorro con la complejidad de cada servicio.
+              Cruza el ahorro con la complejidad.
             </Card>
           </div>
         </div>
@@ -155,12 +154,12 @@ export default function Results() {
           <Card
             span="span-4"
             icon="block"
-            title="Separa lo que no conviene migrar"
+            title="Servicios que no conviene llevar a serverless"
             seed={13}
             label="Avisos del scanner: la base de datos queda sin migrar con su razón técnica y fecha de revisión"
             panel={
               <div className="stage stage--fade-b">
-                <div className="at-rise fit" style={{ ['--fit-max' as string]: '380px', ['--ax' as string]: '24px', ['--ay' as string]: 'calc(100% - 180px)', ['--ay-sm' as string]: 'calc(100% - 180px)' }}>
+                <div className="at-rise fit" style={{ ['--fit-max' as string]: '380px', ['--ax' as string]: '24px', ['--ay' as string]: 'calc(100% - 180px)', ['--ay-sm' as string]: '16px' }}>
                   <div className="ui ui-notify" data-ui="notify">
                     <ul className="ui-notify__list" data-notify-list>
                       <li className="ui-note">
@@ -171,7 +170,7 @@ export default function Results() {
                           <span className="ui-note__title">
                             Main database: don&apos;t migrate<time>now</time>
                           </span>
-                          <span className="ui-note__body">Long-lived connections. Review again in 6 months.</span>
+                          <span className="ui-note__body">Long-lived connections. Review in 6 months.</span>
                         </span>
                       </li>
                       <li className="ui-note">
@@ -185,31 +184,18 @@ export default function Results() {
                           <span className="ui-note__body">Redis keeps state between requests.</span>
                         </span>
                       </li>
-                      <li className="ui-note">
-                        <span className="ui-note__ico">
-                          <svg className="ui-icon" viewBox="0 0 16 16">
-                            <path d="m3.5 8.4 2.8 2.8 6.2-6.4" />
-                          </svg>
-                        </span>
-                        <span className="ui-note__text">
-                          <span className="ui-note__title">
-                            7 services ready<time>now</time>
-                          </span>
-                          <span className="ui-note__body">Sorted by savings, lowest effort first.</span>
-                        </span>
-                      </li>
                     </ul>
                   </div>
                 </div>
               </div>
             }
           >
-            Cada servicio riesgoso trae la razón técnica y una fecha sugerida para revisarlo.
+            Con la razón técnica y cuándo revisarlo.
           </Card>
           <Card
             span="span-4"
             icon="checklist"
-            title="Arma el roadmap de 30 días"
+            title="Roadmap de 30 días"
             seed={14}
             label="Un roadmap de cinco pasos, de los roles IAM al apagado de EC2, con dos pasos hechos"
             panel={
@@ -249,12 +235,12 @@ export default function Results() {
               </div>
             }
           >
-            Semana a semana, del aprovisionamiento IAM al corte y el desmantelamiento final.
+            Del aprovisionamiento IAM al corte final.
           </Card>
           <Card
             span="span-4"
             icon="picture_as_pdf"
-            title="Exporta un PDF ejecutivo"
+            title="El roadmap en un PDF ejecutivo"
             seed={15}
             label="Las partes del brief ejecutivo en PDF: score, matriz, lista de no migrar y roadmap encendidos"
             panel={
@@ -311,7 +297,7 @@ export default function Results() {
               </div>
             }
           >
-            El análisis completo en un PDF, para quien decide y no es técnico.
+            Para quien decide y no es técnico.
           </Card>
         </div>
       </div>

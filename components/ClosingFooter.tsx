@@ -10,7 +10,7 @@ export default function ClosingFooter() {
         <div className="closing__cta close--type">
           <div className="section-head">
             <h2 id="close-h">El código completo está en GitHub</h2>
-            <p>El repositorio LorenGrz/ServerlessScanner tiene el frontend y el template SAM.</p>
+            <p>La app ya no está en línea. El repositorio tiene el frontend y el template SAM.</p>
           </div>
           <a className="btn btn--primary btn--xl btn--wide" href={links.repo}>
             {mainAction}
@@ -26,7 +26,7 @@ export default function ClosingFooter() {
               <Logo />
               <p className="footer__lede">Roadmaps serverless para infraestructura SaaS.</p>
             </div>
-            <div className="span-2 start-7 footer__col">
+            <div className="span-2 start-9 footer__col">
               <h3>Producto</h3>
               <ul>
                 <li>
@@ -35,20 +35,12 @@ export default function ClosingFooter() {
                 <li>
                   <a href="#resultados">Resultados</a>
                 </li>
-              </ul>
-            </div>
-            <div className="span-2 footer__col">
-              <h3>Técnica</h3>
-              <ul>
                 <li>
                   <a href="#stack">Stack</a>
                 </li>
-                <li>
-                  <a href="#preguntas">Preguntas</a>
-                </li>
               </ul>
             </div>
-            <div className="span-2 footer__col">
+            <div className="span-2 start-11 footer__col">
               <h3>Autor</h3>
               <ul>
                 <li>

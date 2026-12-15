@@ -3,7 +3,6 @@ import Hero from '@/components/Hero';
 import AppFrame from '@/components/AppFrame';
 import Results from '@/components/Results';
 import StackSection from '@/components/StackSection';
-import Faq from '@/components/Faq';
 import ClosingFooter from '@/components/ClosingFooter';
 
 /*
@@ -15,7 +14,8 @@ import ClosingFooter from '@/components/ClosingFooter';
         (dealt bg-halo and bg-dots; bg-halo does not fit the app-frame, dealt again: all plain)
   moments: iris-opens on #stack, the dark band (dealt counter-rolls first, dealt again: the page has
         no proof figures for it)
-  Screens at 1440x900: hero 1, #analisis 1, #resultados 2, #stack 1, #preguntas 1, footer 1.
+  Screens at 1440x900: hero 1, #analisis 1, #resultados 2, #stack 1, footer 1 (no FAQ: alone it
+        held under one screen with no visual, and the old page had none).
 */
 export default function Home() {
   return (
@@ -26,7 +26,6 @@ export default function Home() {
         <AppFrame />
         <Results />
         <StackSection />
-        <Faq />
       </main>
       <ClosingFooter />
     </>
