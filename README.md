@@ -7,8 +7,9 @@ No tiene servidor ni llamadas a API. Es una landing que explica el proyecto, mue
 ## Stack
 
 - Next.js 16 (App Router, `output: 'export'`)
-- Tailwind CSS
 - TypeScript
+- Kit de la skill `design-taste-frontend` (taste-skill 2.5.1) en `public/assets`: CSS y módulos
+  JS que la página carga como archivos estáticos (ver `AGENTS.md`, "Diseño")
 
 ## Desarrollo local
 
