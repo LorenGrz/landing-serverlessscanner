@@ -30,16 +30,25 @@ Rediseño completo con el run de taste (`SKILL.md` sección 4) dentro de este pr
 - **Deal:** hero `collage`; nav `nav-centre` (salió `nav-cards`, re-dealt: no hay fotos para sus cards);
   cierre `close-type`; footer `footer-statement`; ritmo `dark-band`; botones `solid`; marca: el logo propio
   (glifo Material `qr_code_scanner`, salió `initial`); tipografía `funnel` (Funnel Display/Sans + DM Mono);
-  radio `sharp`; ground `sage`; efecto `fluted-glass` en el marco del hero (quieto); fondo de cards
-  `silk-folds`; sin CSS grounds (salieron `bg-halo`/`bg-dots`; halo no encaja con el app-frame, re-dealt:
-  todo plano); momento `iris-opens` en `#stack` (salió `counter-rolls`, re-dealt: no hay cifras de prueba).
+  radio `sharp`; ground `sage`; efecto `fluted-glass` en el marco del hero (quieto); sin CSS grounds
+  (salieron `bg-halo`/`bg-dots`; halo no encaja con el app-frame, re-dealt: todo plano);
+  momento `iris-opens` en `#stack` (salió `counter-rolls`, re-dealt: no hay cifras de prueba).
 - **Colores de marca:** `start.mjs brand` con los tokens de la landing original (fondo `#f7f9fb`, tinta
   `#191c1e`, acento `#8a5100`); el bloque `:root` está en `app/layout.tsx` tal como lo imprimió.
 - **Secciones (pantallas a 1440x900):** hero (1, la captura real `public/screenshot-new-analysis.png` a su
-  escala, cortada por el marco), `#analisis` app-frame (1: lista de oportunidades + template SAM),
-  `#resultados` bento (2), `#stack` dark band con diagrama hub (1), `footer.closing` (1). Sin FAQ: sola
-  ocupaba menos de una pantalla y sin visual (regla de taste), y la landing original no tenía.
-  Los mocks de UI están en inglés, como la app.
+  escala, cortada por el marco), `#resultados` (1: seis cards de solo texto, una por lo que devuelve la
+  app), `#stack` dark band con diagrama hub (1), `footer.closing` (1). Sin FAQ: sola ocupaba menos de una
+  pantalla y sin visual (regla de taste), y la landing original no tenía.
+- **Solo contenido real (2026-12-16, rama `fix/real-content`):** la página no lleva mocks de la UI de la
+  app (fragmentos `data-ui` del kit, ventanas o dashboards dibujados) ni funciones que la app no tiene.
+  Salieron la card de resultado del hero, la sección `#analisis` (ventana y template SAM inventados), los
+  paneles de `#resultados` y `share.jpg` (captura del hero viejo). La única captura es
+  `public/screenshot-new-analysis.png`, real, de la landing original (commit `e7526e8`); también es la
+  imagen de Open Graph. La app no está en línea (GitHub Pages de `LorenGrz/ServerlessScanner` da 404) y su
+  repo no tiene capturas, así que no hay otras. Los datos salen del código de la app: el backend
+  (Lambda Node.js 22 arm64, API Gateway, SAM, Claude Haiku 4.5 en Bedrock) se dio de baja y el repo es
+  solo frontend; los archivos que se suben en New Analysis no viajan al análisis (el payload es nombre,
+  stack y dolores), por eso la página no dice que los lee.
 - **Cómo carga el kit:** `public/assets/` son copias sin editar del kit (el gate falla con `kit-edited` si se
   tocan; para actualizarlas, copiar de nuevo desde la skill). Los CSS van como `<link>` en `app/layout.tsx`
   con `asset()` (`lib/site.ts`, antepone el `basePath`). Los módulos JS (system, motion, layout, diagrams)

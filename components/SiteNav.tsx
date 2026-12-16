@@ -3,7 +3,6 @@ import { links, mainAction } from '@/lib/site';
 
 // nav-centre (dealt nav-cards, dealt again: the page has no photographs for its cards).
 export const NAV = [
-  { href: '#analisis', label: 'Análisis' },
   { href: '#resultados', label: 'Resultados' },
   { href: '#stack', label: 'Stack' },
 ] as const;

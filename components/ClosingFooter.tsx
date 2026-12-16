@@ -10,7 +10,7 @@ export default function ClosingFooter() {
         <div className="closing__cta close--type">
           <div className="section-head">
             <h2 id="close-h">El código completo está en GitHub</h2>
-            <p>La app ya no está en línea. El repositorio tiene el frontend y el template SAM.</p>
+            <p>La app ya no está en línea. El repositorio tiene el frontend.</p>
           </div>
           <a className="btn btn--primary btn--xl btn--wide" href={links.repo}>
             {mainAction}
@@ -29,9 +29,6 @@ export default function ClosingFooter() {
             <div className="span-2 start-9 footer__col">
               <h3>Producto</h3>
               <ul>
-                <li>
-                  <a href="#analisis">Análisis</a>
-                </li>
                 <li>
                   <a href="#resultados">Resultados</a>
                 </li>

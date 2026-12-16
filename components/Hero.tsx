@@ -1,9 +1,8 @@
 import { asset, links, mainAction } from '@/lib/site';
 
 // hero-collage (dealt): the words on span-5; on span-6 start-7 the lit frame holding the app's real
-// "New Analysis" screen at its own scale, cut by the frame's right and bottom edges, and one small card
-// over its lower left that shows the result (its steps loop: data-ly-steps). The frame's ground is the
-// page's one effect, fluted-glass, held still.
+// "New Analysis" screen at its own scale, cut by the frame's right and bottom edges. The frame's ground
+// is the page's one effect, fluted-glass, held still.
 export default function Hero() {
   return (
     <section className="hero hero--collage" data-enter aria-labelledby="hero-h">
@@ -12,8 +11,8 @@ export default function Hero() {
           <div className="hero__text span-5">
             <h1 id="hero-h">Plan de migración a AWS serverless para CTOs</h1>
             <p className="hero__lead">
-              Subí diagramas o el README y describí tu stack: Serverless Scanner calcula un score de
-              preparación de 0 a 100 y arma un plan de 30 días con código SAM.
+              Describí tu producto y tu stack: Serverless Scanner devuelve un Serverless Score de 0 a 100,
+              las oportunidades de migración con su template SAM y un roadmap de 30 días.
             </p>
             <div className="btn-row">
               <a className="btn btn--primary" href={links.repo}>
@@ -23,7 +22,7 @@ export default function Hero() {
                   <path className="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5" />
                 </svg>
               </a>
-              <a className="btn btn--secondary" href="#analisis">
+              <a className="btn btn--secondary" href="#resultados">
                 Ver cómo funciona
               </a>
             </div>
@@ -32,7 +31,7 @@ export default function Hero() {
           <div
             className="hero__art span-6 start-7"
             role="img"
-            aria-label="La pantalla New Analysis de Serverless Scanner, con la subida de diagramas, y un análisis terminado con su score calculado"
+            aria-label="La pantalla New Analysis de Serverless Scanner"
             data-fx="fluted-glass"
             data-fx-seed="31"
             data-fx-params='{"speed":0}'
@@ -56,32 +55,6 @@ export default function Hero() {
                   data-source="client"
                   data-subject="la pantalla New Analysis de la app"
                 />
-              </div>
-            </div>
-            <div className="ly-piece ly-piece--note d-card" aria-hidden="true" data-ly-steps="700">
-              <div className="d-card__row">
-                <h5>Gym Booking SaaS</h5>
-                <span className="d-chip" data-step data-step-at="4">
-                  Ready
-                </span>
-              </div>
-              <div className="d-note__line" data-step>
-                <i>✓</i>
-                <span>
-                  <b>Diagrams and README</b> uploaded
-                </span>
-              </div>
-              <div className="d-note__line" data-step>
-                <i>✓</i>
-                <span>
-                  Stack: <b>React, Node.js, PostgreSQL</b>
-                </span>
-              </div>
-              <div className="d-note__line" data-step>
-                <i>✓</i>
-                <span>
-                  <b>Readiness score</b> calculated
-                </span>
               </div>
             </div>
           </div>

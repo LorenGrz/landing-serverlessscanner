@@ -11,13 +11,13 @@ export const metadata: Metadata = {
   metadataBase: new URL('https://lorengrz.github.io/landing-serverlessscanner/'),
   title: 'Serverless Scanner: plan de migración a AWS serverless para CTOs',
   description:
-    'Analiza tu infraestructura SaaS y devuelve un score de preparación, el ahorro estimado por servicio y un roadmap de 30 días con código SAM.',
+    'Analiza tu infraestructura SaaS y devuelve un Serverless Score, el ahorro estimado por servicio, templates SAM y un roadmap de 30 días.',
   icons: { icon: { url: asset('favicon.svg'), type: 'image/svg+xml' } },
   openGraph: {
     type: 'website',
     title: 'Serverless Scanner: plan de migración a AWS serverless para CTOs',
-    description: 'Score de preparación serverless, ahorro estimado y roadmap de 30 días para tu stack.',
-    images: [{ url: 'share.jpg', width: 1440, height: 900 }],
+    description: 'Serverless Score, ahorro estimado y roadmap de 30 días para tu stack.',
+    images: [{ url: 'screenshot-new-analysis.png', width: 1440, height: 900 }],
   },
   twitter: { card: 'summary_large_image' },
   other: { 'site-kind': 'software', 'page-type': 'software' },
@@ -37,13 +37,6 @@ const KIT_CSS = [
   'assets/backgrounds/backgrounds.css',
   'assets/layout/layout.css',
   'assets/icons/icon.css',
-  'assets/ui/base.css',
-  'assets/ui/window/fragment.css',
-  'assets/ui/code/fragment.css',
-  'assets/ui/files/fragment.css',
-  'assets/ui/checklist/fragment.css',
-  'assets/ui/notify/fragment.css',
-  'assets/ui/toggles/fragment.css',
   'assets/diagrams/diagram.css',
 ];
 
