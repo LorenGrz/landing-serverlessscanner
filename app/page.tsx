@@ -128,7 +128,7 @@ export default function Home() {
         </section>
 
         {/* What it returns */}
-        <section id="funciones" className="section justify-center" style={screens(1, 2)}>
+        <section id="funciones" className="section justify-center" style={screens(1)}>
           <div className="wrap grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)] lg:items-start lg:gap-16">
             <div>
               <h2 className="font-display text-[clamp(2rem,3.6vw,3rem)] font-bold leading-tight tracking-tight">
