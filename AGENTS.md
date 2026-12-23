@@ -16,69 +16,40 @@ Sitio estático de portfolio para [Serverless Scanner](https://github.com/LorenG
 ## Stack
 
 - Next.js 16 (App Router, `output: 'export'`, `trailingSlash`), React 19, TypeScript. npm, Node 22 (CI).
-- Sin Tailwind: el estilo es el kit de la skill `design-taste-frontend` (taste-skill 2.5.1) más `public/page.css`.
+- Tailwind CSS 3 (`tailwind.config.ts` con la paleta de la app, `postcss.config.js`), Inter con `next/font/google`
+  y solo la capa de movimiento del kit taste (`public/assets/motion/`).
 
 ## Commands
 
 - `npm ci` · `npm run dev` · `npm run build` (genera `./out`) · `npm run lint`
 
-## Diseño (2026-12-15, rama `feat/taste-redesign`)
+## Diseño (2026-12-22, rama `feat/landing-sencilla`)
 
-Rediseño completo con el run de taste (`SKILL.md` sección 4) dentro de este proyecto Next.
+Sigue el molde de la landing del Anotador de truco (`landing-anotadortruco`) a pedido de Loren (2026-12-22): la
+versión anterior (run de taste, con diagrama hub, stack y momento animado) "no tenía sentido"; esta explica en
+criollo qué hace la herramienta y para quién.
 
-- **Tipo de página:** software (`<html data-type="software">`, metas `site-kind`/`page-type` en `metadata.other`).
-- **Deal:** hero `collage`; nav `nav-centre` (salió `nav-cards`, re-dealt: no hay fotos para sus cards);
-  cierre `close-type`; footer `footer-statement`; ritmo `dark-band`; botones `solid`; marca: el logo propio
-  (glifo Material `qr_code_scanner`, salió `initial`); tipografía `funnel` (Funnel Display/Sans + DM Mono);
-  radio `sharp`; ground `sage`; efecto `fluted-glass` en el marco del hero (quieto); sin CSS grounds
-  (salieron `bg-halo`/`bg-dots`; halo no encaja con el app-frame, re-dealt: todo plano);
-  momento `iris-opens` en `#stack` (salió `counter-rolls`, re-dealt: no hay cifras de prueba).
-- **Colores de marca:** `start.mjs brand` con los tokens de la landing original (fondo `#f7f9fb`, tinta
-  `#191c1e`, acento `#8a5100`); el bloque `:root` está en `app/layout.tsx` tal como lo imprimió.
-- **Secciones (pantallas a 1440x900):** hero (1, la captura real `public/screenshot-new-analysis.png` a su
-  escala, cortada por el marco), `#resultados` (1: seis cards de solo texto, una por lo que devuelve la
-  app), `#stack` dark band con diagrama hub (1), `footer.closing` (1). Sin FAQ: sola ocupaba menos de una
-  pantalla y sin visual (regla de taste), y la landing original no tenía.
-- **Solo contenido real (2026-12-16, rama `fix/real-content`):** la página no lleva mocks de la UI de la
-  app (fragmentos `data-ui` del kit, ventanas o dashboards dibujados) ni funciones que la app no tiene.
-  Salieron la card de resultado del hero, la sección `#analisis` (ventana y template SAM inventados), los
-  paneles de `#resultados` y `share.jpg` (captura del hero viejo). La única captura es
-  `public/screenshot-new-analysis.png`, real, de la landing original (commit `e7526e8`); también es la
-  imagen de Open Graph. La app no está en línea (GitHub Pages de `LorenGrz/ServerlessScanner` da 404) y su
-  repo no tiene capturas, así que no hay otras. Los datos salen del código de la app: el backend
-  (Lambda Node.js 22 arm64, API Gateway, SAM, Claude Haiku 4.5 en Bedrock) se dio de baja y el repo es
-  solo frontend; los archivos que se suben en New Analysis no viajan al análisis (el payload es nombre,
-  stack y dolores), por eso la página no dice que los lee.
-- **Cómo carga el kit:** `public/assets/` son copias sin editar del kit (el gate falla con `kit-edited` si se
-  tocan; para actualizarlas, copiar de nuevo desde la skill). Los CSS van como `<link>` en `app/layout.tsx`
-  con `asset()` (`lib/site.ts`, antepone el `basePath`). Los módulos JS (system, motion, layout, diagrams)
-  los inyecta `components/KitScripts.tsx` después de la hidratación, para que React no pise lo que el kit
-  cambia en el DOM. El CSS de página (solo dentro de visuales) vive en `public/page.css`.
-- **Íconos:** reales de `icons.mjs` en `public/assets/icons` (créditos en `icons-credits.json`); el logo y
-  los glifos de la app (Material Symbols, Apache 2.0) van inline (`components/Logo.tsx`, `MsIcon.tsx`).
-- **Links que salen:** repo `https://github.com/LorenGrz/ServerlessScanner` (acción principal "Ver el código"
-  en nav, hero y cierre), portfolio y email en el footer (`lib/site.ts`).
-
-### Correr el gate de taste
-
-`.taste-skill/` y `shots/` están en `.gitignore`. Con Node 22, desde la raíz del repo:
-
-```bash
-S=~/.claude/skills/design-taste-frontend
-npm run build
-node $S/scripts/gate.mjs --start out/index.html --root out --kind software \
-  --category "roadmap de migración a AWS serverless" --primary "Ver el código"   # solo la primera vez
-node $S/scripts/gate.mjs out/index.html      # tiene que terminar en GATE: PASS
-```
-
-Reconstruir (`npm run build`) antes de cada corrida: el gate mira el export, no el código. Un cambio de
-íconos se resuelve con `node $S/scripts/icons.mjs scan out/index.html --out public/assets/icons --colour`
-y otro build.
-
-Waiver vigente (`.taste-skill/waivers.json`, no versionado; recrearlo si se borra la carpeta):
-`container-edges` en `section#stack > div.mo-io__stage`. Es la capa del momento `iris-opens` que arma el
-`moment.js` del kit: queda en `display: none` cuando el disco abre y no existe con movimiento reducido ni en
-el teléfono, pero la corrida rápida del gate no recorre el scroll y la mide en su estado inicial.
+- **Archivos:** todo en `app/page.tsx` (secciones, pasos y tarjetas como constantes), `app/layout.tsx` (metadatos,
+  Inter, script `ENTER`), `app/globals.css` (tokens de la capa de movimiento, `.section` con `--h/--hm`, botones),
+  `components/Shot.tsx` (captura en marco de ventana), `components/Logo.tsx` (glifo Material `qr_code_scanner`,
+  Apache 2.0, blanco sobre cuadrado negro como en el sidebar de la app), `components/KitMotion.tsx` (carga
+  `motion.js` después de la hidratación) y `lib/base.ts` (`BASE` y los links).
+- **Paleta y tipografía:** las de la app (`frontend/tailwind.config.ts` e `index.html` de ServerlessScanner): fondo
+  `#f7f9fb`, tinta `#191c1e`, botones negros como su "Run Scan", acento `#8a5100`, Inter.
+- **Secciones (pantallas a 1440x900):** header (logo, nombre, "Ver el código"); hero (1: qué es y para quién, la
+  captura real `public/screenshot-new-analysis.png`); `#como-funciona` (1: "Un análisis en 3 pasos", sin captura);
+  `#funciones` (1: "Lo que te devuelve", 4 tarjetas); cierre y footer (1). Sin sección de capturas: hay una sola.
+- **Datos:** cada línea sale del código de la app (`frontend/src`): los pasos de `pages/NewAnalysis.tsx` (nombre
+  obligatorio, más de 40 tecnologías, problemas opcionales) y `pages/Progress.tsx` (cinco etapas y el tablero); lo
+  que devuelve, de `types.ts` y las páginas Dashboard, OpportunityDetail, Roadmap y Export. Los archivos que se
+  suben en New Analysis no viajan al análisis (`api.ts`: el payload es nombre, stack y problemas), por eso la página
+  no dice que los lee. La app no está en línea (backend dado de baja, repo solo frontend): la acción principal es
+  "Ver el código".
+- **Base path:** `basePath` solo bajo GitHub Actions (`next.config.js`, con `env: { GITHUB_ACTIONS }`); todo archivo
+  de `public/` va con `BASE` de `lib/base.ts`.
+- **Qué no va:** diagramas, stack, arquitectura, efectos, momentos, íconos de stack, mocks de la UI de la app ni
+  funciones que no tiene. Del kit taste quedan solo `public/assets/motion/motion.css` y `motion.js`, copias sin
+  editar.
 
 ## Workflow contract
 

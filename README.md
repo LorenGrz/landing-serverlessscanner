@@ -2,14 +2,14 @@
 
 Sitio estático de portfolio para [Serverless Scanner](https://github.com/LorenGrz/ServerlessScanner) — una herramienta que analiza infraestructura SaaS y genera un roadmap de migración a AWS serverless con estimación de ROI.
 
-No tiene servidor ni llamadas a API. Es una landing que explica el proyecto, muestra una captura real de la app y enlaza al repositorio (la app ya no está desplegada).
+No tiene servidor ni llamadas a API. Es una landing que explica en criollo qué hace la herramienta y para quién, muestra una captura real de la app y enlaza al repositorio (la app ya no está desplegada).
 
 ## Stack
 
 - Next.js 16 (App Router, `output: 'export'`)
 - TypeScript
-- Kit de la skill `design-taste-frontend` (taste-skill 2.5.1) en `public/assets`: CSS y módulos
-  JS que la página carga como archivos estáticos (ver `AGENTS.md`, "Diseño")
+- Tailwind CSS 3 con la paleta de la app, Inter y solo la capa de movimiento del kit taste
+  (`public/assets/motion`; ver `AGENTS.md`, "Diseño")
 
 ## Desarrollo local
 
